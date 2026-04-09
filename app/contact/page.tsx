@@ -4,19 +4,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 
-import { Button } from '@/components/ui/button'
 import { ContactForm } from '@/components/blocks/ContactForm'
 import { FAQAccordion } from '@/components/blocks/FAQAccordion'
-import { FeaturesGrid } from '@/components/blocks/FeaturesGrid'
-import { CTASparkles } from '@/components/blocks/CTASparkles'
+import { CTAGlass } from '@/components/blocks/CTAGlass'
 
+import { StickyScroll as StickyScrollReveal } from '@/components/ui/effects/StickyScrollReveal'
 import { TracingBeam } from '@/components/ui/effects/TracingBeam'
-import { ParallaxScroll } from '@/components/ui/effects/ParallaxScroll'
-import { MovingBorder } from '@/components/ui/effects/MovingBorder'
+import { BackgroundGradient } from '@/components/ui/backgrounds/BackgroundGradient'
 
-import { GridBackground } from '@/components/ui/backgrounds/GridBackground'
-
-const sectionAnim = {
+const fadeUp = {
   initial: { opacity: 0, y: 40 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
@@ -25,249 +21,201 @@ const sectionAnim = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-background">
-      {/* HERO */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24 relative">
-        <GridBackground />
-        <div className="container mx-auto px-4 relative">
-          <div className="grid gap-10 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-6">
-              <p className="text-sm tracking-widest text-muted-foreground uppercase">Contact</p>
-              <h1 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl font-bold leading-tight">
-                Confidential intake for corporate matters.
+    <div className="bg-background text-foreground">
+      {/* Hero */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-6">
+              <p className="text-sm tracking-wide text-muted-foreground">Contact</p>
+              <h1 className="mt-3 font-[family-name:var(--font-heading)] text-5xl md:text-7xl leading-[1.02]">
+                Talk to a partner—confidentially.
               </h1>
               <p className="mt-5 text-lg text-muted-foreground">
-                Use the form to request a consultation. For urgent time-sensitive matters, call directly during business
-                hours.
+                For time-sensitive deals, investigations, or disputes, we’ll respond promptly and outline next steps.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <MovingBorder duration={2800}>
-                  <Button size="lg" className="rounded-full px-8 shadow-lg hover:shadow-xl transition-all" asChild>
-                    <Link href="tel:+13125550148">Call (312) 555-0148</Link>
-                  </Button>
-                </MovingBorder>
-                <Button variant="outline" size="lg" className="rounded-full px-8 hover:shadow-xl transition-all" asChild>
-                  <Link href="/practice-areas">View Practice Areas</Link>
-                </Button>
-              </div>
-
-              <div className="mt-10 rounded-xl border-2 border-border bg-card p-6 shadow-sm hover:shadow-xl transition-all duration-300">
-                <p className="text-sm text-muted-foreground">
-                  Do not include sensitive information. Submitting an inquiry does not create an attorney-client
-                  relationship.
-                </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="#form"
+                  className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-primary-foreground shadow-lg transition-all duration-300 hover:shadow-xl"
+                >
+                  Send a message
+                </Link>
+                <Link
+                  href="tel:+13125550197"
+                  className="inline-flex items-center justify-center rounded-full border border-border bg-transparent px-8 py-3 transition-all duration-300 hover:bg-muted/30"
+                >
+                  Call (312) 555-0197
+                </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-xl border-2 border-border bg-card shadow-sm hover:shadow-xl transition-all duration-300">
-                <div className="relative h-[380px] w-full">
+            <div className="md:col-span-6">
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-accent/10" />
+                <div className="relative p-4 md:p-6">
                   <Image
                     src="/images/hero.png"
-                    alt="Confidential intake"
-                    fill
-                    className="object-cover opacity-90 hover:scale-[1.02] transition-transform duration-500"
+                    alt="Confidential intake and consultation"
+                    width={1400}
+                    height={900}
+                    className="h-[360px] w-full rounded-xl object-cover md:h-[460px]"
                     priority
                   />
-                </div>
-                <div className="p-6 border-t-2 border-border">
-                  <p className="text-sm text-muted-foreground">
-                    Chicago office • Mon–Fri • 8:30am–6:00pm CT • Rapid response for time-sensitive matters
-                  </p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
-      {/* CONTACT FORM */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-10 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5">
-              <p className="text-sm tracking-widest text-muted-foreground uppercase">Send a message</p>
-              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">
-                We’ll reply promptly with next steps.
+      {/* Form */}
+      <section id="form" className="py-20 md:py-32 bg-muted/30">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-5">
+              <h2 className="font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                Secure intake form
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                We confirm receipt, run a conflict check, and propose a scope aligned to your timeline and decision
-                points.
+                Please avoid sending sensitive personal information. Submitting this form does not create an
+                attorney-client relationship.
               </p>
 
-              <div className="mt-8 relative h-56 w-full overflow-hidden rounded-xl border-2 border-border bg-card shadow-sm hover:shadow-xl transition-all duration-300">
-                <Image
-                  src="/images/office.png"
-                  alt="Chicago office location"
-                  fill
-                  className="object-cover opacity-90 hover:scale-[1.02] transition-transform duration-500"
-                />
-              </div>
-
-              <div className="mt-6 rounded-xl border-2 border-border bg-card p-6 shadow-sm hover:shadow-xl transition-all duration-300">
-                <div className="space-y-2 text-sm text-muted-foreground">
-                  <p>
-                    <span className="text-foreground font-semibold">Email:</span> intake@vanguardlegalpartners.com
-                  </p>
-                  <p>
-                    <span className="text-foreground font-semibold">Phone:</span> (312) 555-0148
-                  </p>
-                  <p>
-                    <span className="text-foreground font-semibold">Address:</span> 200 W Madison St, Suite 2100,
-                    Chicago, IL 60606
-                  </p>
-                  <p>
-                    <span className="text-foreground font-semibold">Hours:</span> Mon–Fri • 8:30am–6:00pm CT
-                  </p>
-                </div>
+              <div className="mt-8 space-y-3">
+                {[
+                  { label: 'Email', value: 'intake@vanguardlegalpartners.com', href: 'mailto:intake@vanguardlegalpartners.com' },
+                  { label: 'Phone', value: '(312) 555-0197', href: 'tel:+13125550197' },
+                  { label: 'Location', value: 'Chicago, IL', href: '/contact' },
+                  { label: 'Hours', value: 'Mon–Fri, 8:30am–6:00pm CT', href: '/contact' },
+                ].map((d) => (
+                  <Link
+                    key={d.label}
+                    href={d.href}
+                    className="group block rounded-2xl border border-border bg-card p-5 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20"
+                  >
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground">{d.label}</div>
+                    <div className="mt-1 text-base text-foreground">{d.value}</div>
+                  </Link>
+                ))}
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <div className="rounded-xl border-2 border-border bg-card p-8 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div className="md:col-span-7">
+              <div className="rounded-2xl border border-border bg-card/60 p-6 shadow-lg backdrop-blur">
                 <ContactForm
-                  headline="Send a message"
-                  subheadline="Do not include sensitive information. Submitting this form does not create an attorney-client relationship."
+                  headline="Submit confidential request"
+                  subheadline="We’ll reply promptly. For urgent matters, calling is often fastest."
                   contactInfo={[
-                    { label: 'Email', value: 'intake@vanguardlegalpartners.com' },
-                    { label: 'Phone', value: '(312) 555-0148' },
-                    { label: 'Office', value: '200 W Madison St, Suite 2100, Chicago' },
+                    { label: 'Conflicts', value: 'Conflict check required before details' },
+                    { label: 'Privacy', value: 'Limit distribution to essential personnel' },
                   ]}
                 />
               </div>
             </div>
           </div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
-      {/* WHAT HAPPENS NEXT — TracingBeam wrap (advanced) */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <TracingBeam>
-            <motion.div {...sectionAnim} className="grid gap-10 lg:grid-cols-12 items-center">
-              <div className="lg:col-span-6">
-                <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">What happens next</h2>
-                <p className="mt-4 text-lg text-muted-foreground">
-                  A straightforward intake process with clear communication—built for corporate teams.
-                </p>
+      {/* What to expect — TracingBeam + StickyScroll */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-5">
+              <p className="text-sm tracking-wide text-muted-foreground">Next steps</p>
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                What happens after you reach out.
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                A structured intake designed to protect confidentiality and move quickly.
+              </p>
 
-                <div className="mt-8">
-                  <FeaturesGrid
-                    headline="Intake process"
-                    subheadline="Clear steps, defined expectations."
-                    features={[
+              <div className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-lg">
+                <BackgroundGradient className="rounded-xl">
+                  <div className="rounded-xl border border-border bg-background/30 p-4">
+                    <Image
+                      src="/images/office.png"
+                      alt="Structured intake process"
+                      width={1200}
+                      height={800}
+                      className="h-44 w-full rounded-lg object-cover"
+                    />
+                  </div>
+                </BackgroundGradient>
+              </div>
+            </div>
+
+            <div className="md:col-span-7">
+              <div className="rounded-2xl border border-border bg-card/60 p-4 shadow-lg backdrop-blur">
+                <TracingBeam>
+                  <StickyScrollReveal
+                    content={[
                       {
-                        title: 'Response within one business day',
-                        description:
-                          'We confirm receipt and request any missing context needed for an initial assessment.',
+                        title: 'Initial review',
+                        description: 'We confirm the practice area and urgency within one business day.',
                       },
                       {
                         title: 'Conflict check',
-                        description:
-                          'We run a conflict check before discussing substantive details.',
+                        description: 'We run a conflict check before discussing details.',
                       },
                       {
-                        title: 'Consultation + scope',
-                        description:
-                          'We outline options, likely timelines, and a proposed scope of work.',
+                        title: 'Consultation',
+                        description: 'A partner discusses goals, constraints, and immediate next steps.',
                       },
                       {
-                        title: 'Engagement letter',
-                        description:
-                          'If you proceed, we formalize the engagement and begin work immediately.',
+                        title: 'Engagement plan',
+                        description: 'We propose scope, timeline, and fee structure aligned to the matter.',
                       },
                     ]}
                   />
-                </div>
+                </TracingBeam>
               </div>
-
-              <div className="lg:col-span-6">
-                <div className="relative overflow-hidden rounded-xl border-2 border-border bg-card shadow-sm hover:shadow-xl transition-all duration-300">
-                  <div className="relative h-[420px] w-full">
-                    <Image
-                      src="/images/meeting.png"
-                      alt="Intake steps"
-                      fill
-                      className="object-cover opacity-90 hover:scale-[1.02] transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-6 border-t-2 border-border">
-                    <p className="text-sm text-muted-foreground">
-                      We aim to reduce uncertainty quickly: decision points, ownership, and a plan you can circulate
-                      internally.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </TracingBeam>
-        </div>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
-      {/* GALLERY — Parallax (advanced) */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl">
-            <p className="text-sm tracking-widest text-muted-foreground uppercase">Office + Operations</p>
-            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">
-              Built for discretion.
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Secure workflows and careful messaging—especially in investigations and high-sensitivity disputes.
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <ParallaxScroll
-              images={['/images/handshake.png', '/images/team-1.png', '/images/team-2.png', '/images/team-3.png']}
-            />
-          </div>
-        </div>
-      </motion.section>
-
       {/* FAQ */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="rounded-xl border-2 border-border bg-card p-8 shadow-sm hover:shadow-xl transition-all duration-300">
-            <FAQAccordion
-              headline="Intake FAQ"
-              subheadline="Common intake questions for corporate clients."
-              items={[
-                {
-                  question: 'Is my message confidential?',
-                  answer:
-                    'We treat inquiries with discretion; however, confidentiality and privilege are not guaranteed until an engagement is established and conflicts are cleared.',
-                },
-                {
-                  question: 'Can you sign an NDA before details are shared?',
-                  answer:
-                    'In many cases, yes. We can discuss an NDA after an initial conflict check and basic intake.',
-                },
-                {
-                  question: 'Do you offer virtual consultations?',
-                  answer:
-                    'Yes. We offer phone and video consultations for Chicago and out-of-state clients.',
-                },
-              ]}
-            />
-          </div>
-        </div>
-      </motion.section>
-
-      {/* CTA */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <CTASparkles
-            headline="Prefer a direct conversation?"
-            description="Call during business hours for time-sensitive matters."
-            ctaLabel="Call Now"
-            ctaHref="tel:+13125550148"
-            secondaryCtaLabel="View Practice Areas"
-            secondaryCtaHref="/practice-areas"
+      <section className="py-20 md:py-32 bg-muted/30">
+        <motion.div {...fadeUp} className="mx-auto max-w-4xl px-6">
+          <FAQAccordion
+            headline="Contact FAQs"
+            subheadline="Quick answers before you submit."
+            items={[
+              {
+                question: 'Is the consultation free?',
+                answer:
+                  'We’ll confirm consultation terms after an initial intake. Some matters require a paid consult due to urgency or complexity.',
+              },
+              {
+                question: 'Can you sign an NDA before we share details?',
+                answer:
+                  'Yes—when appropriate. We can coordinate an NDA after an initial high-level description and a conflict check.',
+              },
+              {
+                question: 'Do you handle matters outside Illinois?',
+                answer:
+                  'We can support multi-state and federal matters, and coordinate with local counsel where required.',
+              },
+            ]}
           />
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
+
+      {/* CTA (assigned) */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <CTAGlass
+            headline="Ready to move forward?"
+            description="We’ll help you set a defensible strategy and execute it with discipline."
+            ctaLabel="Start intake"
+            ctaHref="#form"
+            secondaryCtaLabel="View pricing options"
+            secondaryCtaHref="/pricing"
+          />
+        </motion.div>
+      </section>
     </div>
   )
 }

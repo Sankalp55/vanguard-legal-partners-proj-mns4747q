@@ -1,7 +1,7 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import { Merriweather, Open_Sans } from 'next/font/google'
-import { NavbarReveal } from '@/components/blocks/NavbarReveal'
+import { NavbarFloating } from '@/components/blocks/NavbarFloating'
 import { FooterMultiColumn } from '@/components/blocks/FooterMultiColumn'
 
 const bodyFont = Open_Sans({
@@ -12,22 +12,22 @@ const bodyFont = Open_Sans({
 
 const headingFont = Merriweather({
   subsets: ['latin'],
-  weight: ['300', '400', '700', '900'],
   variable: '--font-heading',
   display: 'swap',
+  weight: ['300', '400', '700', '900'],
 })
 
 export const metadata: Metadata = {
   title: 'Vanguard Legal Partners | Corporate Law Firm in Chicago',
   description:
-    'Vanguard Legal Partners is a Chicago corporate law firm advising on mergers & acquisitions, corporate restructuring, securities litigation, and white-collar defense. Partner-led, discreet, and board-ready.',
+    'Vanguard Legal Partners is a Chicago corporate law firm handling mergers & acquisitions, corporate restructuring, securities litigation, and white-collar defense. Partner-led, confidential, and decisive counsel.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
-      <body className={`${bodyFont.className} bg-background text-foreground antialiased`}>
-        <NavbarReveal
+    <html lang="en" className="dark">
+      <body className={`${bodyFont.className} ${headingFont.variable} bg-background text-foreground antialiased`}>
+        <NavbarFloating
           logo="Vanguard Legal Partners"
           navItems={[
             { label: 'Home', href: '/' },
@@ -36,41 +36,36 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             { label: 'About', href: '/about' },
             { label: 'Contact', href: '/contact' },
           ]}
-          ctaLabel="Request Consultation"
+          ctaLabel="Consultation"
           ctaHref="/contact"
         />
-        <main>{children}</main>
+        <main className="min-h-[60vh]">{children}</main>
         <FooterMultiColumn
           brand="Vanguard Legal Partners"
-          description="Corporate counsel built for high-stakes decisions. Partner-led execution, board-ready communication, and disciplined risk management."
+          description="Corporate counsel with courtroom-ready precision. Partner-led matters across M&A, restructuring, securities litigation, and white-collar defense."
           columns={[
             {
               title: 'Vanguard Legal Partners',
               links: [
-                { label: '200 W Madison St, Suite 2100, Chicago, IL 60606', href: '/contact' },
-                { label: '(312) 555-0148', href: 'tel:+13125550148' },
-                { label: 'intake@vanguardlegalpartners.com', href: 'mailto:intake@vanguardlegalpartners.com' },
-              ],
-            },
-            {
-              title: 'Practice Areas',
-              links: [
-                { label: 'Mergers & Acquisitions', href: '/practice-areas#ma' },
-                { label: 'Corporate Restructuring', href: '/practice-areas#restructuring' },
-                { label: 'Securities Litigation', href: '/practice-areas' },
-                { label: 'White-Collar Defense', href: '/practice-areas' },
-              ],
-            },
-            {
-              title: 'Firm',
-              links: [
-                { label: 'About', href: '/about' },
+                { label: 'Practice Areas', href: '/practice-areas' },
                 { label: 'Pricing', href: '/pricing' },
-                { label: 'Contact', href: '/contact' },
+                { label: 'About', href: '/about' },
               ],
+            },
+            {
+              title: 'Contact',
+              links: [
+                { label: '(312) 555-0197', href: 'tel:+13125550197' },
+                { label: 'intake@vanguardlegalpartners.com', href: 'mailto:intake@vanguardlegalpartners.com' },
+                { label: 'Chicago, IL', href: '/contact' },
+              ],
+            },
+            {
+              title: 'Legal',
+              links: [{ label: 'Privacy', href: '/privacy' }],
             },
           ]}
-          copyright="© 2026 Vanguard Legal Partners. Attorney advertising. This website is for informational purposes only and does not constitute legal advice. Submitting an inquiry does not create an attorney-client relationship. Prior results do not guarantee a similar outcome."
+          copyright="© 2026 Vanguard Legal Partners. Attorney Advertising. This site is for informational purposes only and does not constitute legal advice."
         />
       </body>
     </html>

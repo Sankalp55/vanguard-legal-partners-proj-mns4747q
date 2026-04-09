@@ -6,48 +6,45 @@
 
 :root {
   /* HSL derived from blueprint hex palette */
-  --background: 214 53% 6%;            /* #070E16 */
-  --foreground: 210 20% 97%;           /* #F4F6F8 */
+  --background: 212 49% 8%; /* #0B1420 */
+  --foreground: 41 45% 93%; /* #F6F2E8 */
 
-  --primary: 212 53% 11%;              /* #0D1B2A */
-  --primary-foreground: 0 0% 100%;     /* #FFFFFF */
+  --card: 212 48% 12%; /* #0F1C2B */
 
-  --secondary: 240 5% 11%;             /* #1B1B1E */
-  --secondary-foreground: 0 0% 100%;   /* #FFFFFF */
+  --primary: 211 53% 11%; /* #0D1B2A */
+  --primary-foreground: 0 0% 100%; /* #FFFFFF */
 
-  --accent: 43 89% 38%;                /* #B8860B */
-  --accent-foreground: 212 53% 11%;    /* #0D1B2A */
+  --secondary: 240 5% 11%; /* #1B1B1E */
+  --secondary-foreground: 0 0% 100%; /* #FFFFFF */
 
-  --muted: 212 56% 13%;                /* #0F2236 */
-  --muted-foreground: 210 12% 76%;     /* #B8C2CC */
+  --accent: 43 89% 38%; /* #B8860B */
 
-  --card: 213 54% 9%;                  /* #0A1522 */
-  --card-foreground: 210 20% 97%;      /* #F4F6F8 */
+  --muted: 213 46% 12%; /* #111E2E */
+  --muted-foreground: 41 10% 75%; /* #C9C3B8 */
 
-  --border: 211 45% 19%;               /* #1A2E45 */
-  --ring: 43 89% 38%;                  /* #B8860B */
+  --border: 213 35% 21%; /* #223247 */
+  --ring: 43 89% 38%; /* #B8860B */
 }
 
 .dark {
-  --background: 214 53% 6%;
-  --foreground: 210 20% 97%;
+  /* Keep same palette (blueprint is dark-first) */
+  --background: 212 49% 8%;
+  --foreground: 41 45% 93%;
 
-  --primary: 212 53% 11%;
+  --card: 212 48% 12%;
+
+  --primary: 211 53% 11%;
   --primary-foreground: 0 0% 100%;
 
   --secondary: 240 5% 11%;
   --secondary-foreground: 0 0% 100%;
 
   --accent: 43 89% 38%;
-  --accent-foreground: 212 53% 11%;
 
-  --muted: 212 56% 13%;
-  --muted-foreground: 210 12% 76%;
+  --muted: 213 46% 12%;
+  --muted-foreground: 41 10% 75%;
 
-  --card: 213 54% 9%;
-  --card-foreground: 210 20% 97%;
-
-  --border: 211 45% 19%;
+  --border: 213 35% 21%;
   --ring: 43 89% 38%;
 }
 
@@ -68,12 +65,7 @@
     @apply font-heading;
   }
 
-  a {
-    @apply text-foreground underline-offset-4;
-  }
-
   :focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px hsl(var(--ring));
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 }

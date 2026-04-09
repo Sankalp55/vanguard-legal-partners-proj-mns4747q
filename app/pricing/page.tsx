@@ -4,19 +4,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 
-import { Button } from '@/components/ui/button'
 import { PricingTable } from '@/components/blocks/PricingTable'
-import { TestimonialsAnimated } from '@/components/blocks/TestimonialsAnimated'
-import { CTASparkles } from '@/components/blocks/CTASparkles'
+import { LogoCloud } from '@/components/blocks/LogoCloud'
+import { CTAGlass } from '@/components/blocks/CTAGlass'
 
-import { AnimatedTooltip } from '@/components/ui/effects/AnimatedTooltip'
-import { ContainerScroll } from '@/components/ui/effects/ContainerScroll'
+import { Tabs as AnimatedTabs } from '@/components/ui/effects/AnimatedTabs'
 import { TracingBeam } from '@/components/ui/effects/TracingBeam'
-import { MovingBorder } from '@/components/ui/effects/MovingBorder'
+import { InfiniteMovingCards } from '@/components/ui/effects/InfiniteMovingCards'
 
-import { BackgroundGradient } from '@/components/ui/backgrounds/BackgroundGradient'
-
-const sectionAnim = {
+const fadeUp = {
   initial: { opacity: 0, y: 40 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
@@ -25,266 +21,274 @@ const sectionAnim = {
 
 export default function PricingPage() {
   return (
-    <div className="bg-background">
-      {/* HERO */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-10 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-6">
-              <p className="text-sm tracking-widest text-muted-foreground uppercase">Pricing</p>
-              <h1 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl font-bold leading-tight">
-                Pricing designed for clarity, not surprises.
+    <div className="bg-background text-foreground">
+      {/* Hero */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-6">
+              <p className="text-sm tracking-wide text-muted-foreground">Pricing</p>
+              <h1 className="mt-3 font-[family-name:var(--font-heading)] text-5xl md:text-7xl leading-[1.02]">
+                Transparent fee structures for corporate leadership.
               </h1>
               <p className="mt-5 text-lg text-muted-foreground">
-                We offer structured fee options for defined scopes, and transparent hourly arrangements for evolving
-                matters.
+                Choose predictability where possible and flexibility where necessary—without sacrificing senior
+                attention.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <MovingBorder duration={3200}>
-                  <Button size="lg" className="rounded-full px-8 shadow-lg hover:shadow-xl transition-all" asChild>
-                    <Link href="/contact">Get a Fee Estimate</Link>
-                  </Button>
-                </MovingBorder>
-                <Button variant="outline" size="lg" className="rounded-full px-8 hover:shadow-xl transition-all" asChild>
-                  <Link href="/practice-areas">View Practice Areas</Link>
-                </Button>
-              </div>
-
-              <div className="mt-10">
-                <p className="text-sm text-muted-foreground">Partner access on every engagement</p>
-                <div className="mt-4">
-                  <AnimatedTooltip
-                    items={[
-                      { id: 1, name: 'Elena Marwick', designation: 'Managing Partner', image: '/images/team-1.png' },
-                      { id: 2, name: 'Daniel Cho', designation: 'Partner, Restructuring', image: '/images/team-2.png' },
-                      { id: 3, name: 'Priya Nandakumar', designation: 'Partner, Litigation', image: '/images/team-3.png' },
-                      { id: 4, name: 'Marcus Hill', designation: 'Partner, Defense', image: '/images/team-1.png' },
-                    ]}
-                  />
-                </div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-primary-foreground shadow-lg transition-all duration-300 hover:shadow-xl"
+                >
+                  Request an engagement estimate
+                </Link>
+                <Link
+                  href="#packages"
+                  className="inline-flex items-center justify-center rounded-full border border-border bg-transparent px-8 py-3 transition-all duration-300 hover:bg-muted/30"
+                >
+                  View typical scopes
+                </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-xl border-2 border-border bg-card shadow-sm hover:shadow-xl transition-all duration-300">
-                <div className="relative h-[380px] w-full">
+            <div className="md:col-span-6">
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-accent/10" />
+                <div className="relative p-4 md:p-6">
                   <Image
                     src="/images/hero.png"
-                    alt="Pricing clarity"
-                    fill
-                    className="object-cover opacity-90 hover:scale-[1.02] transition-transform duration-500"
+                    alt="Fee structures and engagement scopes"
+                    width={1400}
+                    height={900}
+                    className="h-[360px] w-full rounded-xl object-cover md:h-[460px]"
+                    priority
                   />
-                </div>
-                <div className="p-6 border-t-2 border-border">
-                  <p className="text-sm text-muted-foreground">
-                    Transparent scope, defined reporting cadence, and clear change management.
-                  </p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </motion.section>
-
-      {/* CONTAINER SCROLL — engagement overview (advanced) */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <ContainerScroll
-            titleComponent={
-              <div className="max-w-3xl">
-                <p className="text-sm tracking-widest text-muted-foreground uppercase">Engagement Models</p>
-                <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">
-                  Choose the right engagement model.
-                </h2>
-                <p className="mt-4 text-lg text-muted-foreground">
-                  Select a predictable option when scope is known, or an hourly model when flexibility is essential.
-                </p>
-              </div>
-            }
-          >
-            <div className="relative w-full overflow-hidden rounded-xl border-2 border-border bg-card shadow-sm hover:shadow-xl transition-all duration-300">
-              <BackgroundGradient />
-              <div className="relative h-[420px] w-full">
-                <Image
-                  src="/images/office.png"
-                  alt="Engagement model overview"
-                  fill
-                  className="object-cover opacity-80 hover:scale-[1.02] transition-transform duration-500"
-                />
-              </div>
-              <div className="p-6 border-t-2 border-border">
-                <p className="text-sm text-muted-foreground">
-                  We align scope to decision points: deliverables, cadence, and ownership—so internal stakeholders stay
-                  aligned.
-                </p>
-              </div>
-            </div>
-          </ContainerScroll>
-        </div>
-      </motion.section>
-
-      {/* PRICING TABLE */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <PricingTable
-            headline="Structured fee options for defined scopes"
-            subheadline="Final fees depend on scope and timeline. We’ll propose a clear plan before work begins."
-            tiers={[
-              {
-                name: 'Transaction Sprint',
-                price: 'From $18,000',
-                period: 'structured',
-                features: [
-                  'Deal phase scoping (LOI → diligence → close)',
-                  'Negotiation support with partner-led calls',
-                  'Closing checklist + document coordination',
-                  'Weekly status memo',
-                ],
-                ctaLabel: 'Start a Sprint',
-                ctaHref: '/contact',
-                highlighted: true,
-              },
-              {
-                name: 'Restructuring Advisory',
-                price: 'From $22,000',
-                period: 'structured',
-                features: [
-                  'Stakeholder map + negotiation plan',
-                  'Board materials + fiduciary documentation',
-                  'Term sheet drafting and revisions',
-                  'Privilege protocol setup',
-                ],
-                ctaLabel: 'Discuss Advisory',
-                ctaHref: '/contact',
-              },
-              {
-                name: 'Defense Readiness',
-                price: 'From $28,000',
-                period: 'structured',
-                features: [
-                  'Intake + preservation strategy',
-                  'Interview plan + documentation',
-                  'Regulator/agency response framework',
-                  'Resolution posture and options',
-                ],
-                ctaLabel: 'Request Readiness Review',
-                ctaHref: '/contact',
-              },
-            ]}
-          />
-        </div>
-      </motion.section>
-
-      {/* COMPARISON — TracingBeam wrap (advanced) */}
-      <section className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <TracingBeam>
-            <motion.div {...sectionAnim} className="grid gap-10 lg:grid-cols-12 items-start">
-              <div className="lg:col-span-5">
-                <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">What’s included</h2>
-                <p className="mt-4 text-lg text-muted-foreground">
-                  A practical comparison of engagement models. Final fees depend on scope and timeline.
-                </p>
-
-                <div className="mt-8 relative h-56 w-full overflow-hidden rounded-xl border-2 border-border bg-card shadow-sm hover:shadow-xl transition-all duration-300">
-                  <Image
-                    src="/images/meeting.png"
-                    alt="Included services"
-                    fill
-                    className="object-cover opacity-90 hover:scale-[1.02] transition-transform duration-500"
-                  />
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="rounded-xl border-2 border-border bg-card p-8 shadow-sm hover:shadow-xl transition-all duration-300">
-                  <div className="grid grid-cols-3 gap-4 text-sm">
-                    <div className="text-muted-foreground">Category</div>
-                    <div className="font-semibold">Structured Fees</div>
-                    <div className="font-semibold">Hourly</div>
-
-                    <div className="h-px col-span-3 bg-border my-2" />
-
-                    {[
-                      { label: 'Best for', a: 'Defined scope and deadlines', b: 'Evolving facts and open-ended matters' },
-                      { label: 'Budget predictability', a: 'High', b: 'Medium' },
-                      { label: 'Change management', a: 'Change order for scope shifts', b: 'Continuous adjustment' },
-                      { label: 'Reporting cadence', a: 'Scheduled updates', b: 'As requested / weekly available' },
-                    ].map((row) => (
-                      <div key={row.label} className="contents">
-                        <div className="text-muted-foreground">{row.label}</div>
-                        <div className="rounded-xl border-2 border-border bg-muted/30 p-3 hover:-translate-y-0.5 transition-all duration-300">
-                          {row.a}
-                        </div>
-                        <div className="rounded-xl border-2 border-border bg-muted/30 p-3 hover:-translate-y-0.5 transition-all duration-300">
-                          {row.b}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                    <Button size="lg" className="rounded-full px-8 shadow-lg hover:shadow-xl transition-all" asChild>
-                      <Link href="/contact">Contact Intake</Link>
-                    </Button>
-                    <Button variant="outline" size="lg" className="rounded-full px-8 hover:shadow-xl transition-all" asChild>
-                      <Link href="/practice-areas">View Practice Areas</Link>
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </TracingBeam>
-        </div>
+        </motion.div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <TestimonialsAnimated
-            headline="Clients value the clarity."
-            subheadline="Feedback on communication, predictability, and partner availability."
-            testimonials={[
+      {/* Packages (PricingTable) */}
+      <section id="packages" className="py-20 md:py-32 bg-muted/30">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <PricingTable
+            headline="Packages for defined scopes."
+            subheadline="Fixed-fee options for common corporate needs. Custom scopes available."
+            tiers={[
               {
-                quote: 'Their fee structure made it easy to align internally and move fast.',
-                name: 'VP, Corporate Development',
-                role: 'Industrial Services Company',
-                company: 'Client',
-                imageUrl: '/images/team-2.png',
+                name: 'Diligence Sprint',
+                price: '$7,500',
+                period: 'fixed',
+                features: ['Red-flag memo within 5 business days', 'Issue tracker + remediation notes', '30-minute partner debrief'],
+                ctaLabel: 'Start Diligence Sprint',
+                ctaHref: '/contact',
               },
               {
-                quote: 'No billing surprises—just clear scope and consistent updates.',
-                name: 'Deputy General Counsel',
-                role: 'Consumer Products Group',
-                company: 'Client',
-                imageUrl: '/images/team-1.png',
+                name: 'Governance Guardrails',
+                price: '$12,000',
+                period: 'fixed',
+                highlighted: true,
+                features: ['Policy + minutes templates', 'Disclosure and approval workflow', 'Quarterly check-in (60 minutes)'],
+                ctaLabel: 'Request Governance Guardrails',
+                ctaHref: '/contact',
               },
               {
-                quote: 'They communicated tradeoffs in plain language and executed decisively.',
-                name: 'CFO',
-                role: 'SaaS Company',
-                company: 'Client',
-                imageUrl: '/images/team-3.png',
+                name: 'Response Readiness',
+                price: '$18,000',
+                period: 'fixed',
+                features: ['Preservation + privilege protocol', 'Initial response strategy memo', 'Witness prep plan (up to 2 interviews)'],
+                ctaLabel: 'Discuss Response Readiness',
+                ctaHref: '/contact',
               },
             ]}
           />
-        </div>
-      </motion.section>
 
-      {/* CTA */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <CTASparkles
-            headline="Need a tailored estimate for your matter?"
-            description="Share your timeline and objectives. We’ll propose a scope and engagement model that fits."
-            ctaLabel="Contact Intake"
+          <div className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-lg">
+            <p className="text-sm text-muted-foreground">
+              Fees vary by complexity and urgency. Fixed-fee packages apply to defined scopes; out-of-scope work is
+              quoted separately.
+            </p>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Comparison (AnimatedTabs + TracingBeam) */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-5">
+              <p className="text-sm tracking-wide text-muted-foreground">Comparison</p>
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                What’s included by engagement type.
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                A clear view of deliverables, cadence, and senior involvement.
+              </p>
+              <div className="mt-8 rounded-2xl border border-border bg-card p-5 shadow-lg">
+                <Image
+                  src="/images/office.png"
+                  alt="Board-ready deliverables"
+                  width={1200}
+                  height={800}
+                  className="h-44 w-full rounded-xl object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="md:col-span-7">
+              <div className="rounded-2xl border border-border bg-card/60 p-4 shadow-lg backdrop-blur">
+                <TracingBeam>
+                  <AnimatedTabs
+                    tabs={[
+                      {
+                        title: 'Fixed-fee package',
+                        value: 'fixed',
+                        content: (
+                          <div className="rounded-2xl border border-border bg-background/30 p-6">
+                            <ul className="grid gap-3 text-muted-foreground">
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Partner-led strategy: Included
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Defined deliverables: Yes
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Predictable budget: High
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Best for: Discrete projects
+                              </li>
+                            </ul>
+                          </div>
+                        ),
+                      },
+                      {
+                        title: 'Hourly',
+                        value: 'hourly',
+                        content: (
+                          <div className="rounded-2xl border border-border bg-background/30 p-6">
+                            <ul className="grid gap-3 text-muted-foreground">
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Partner-led strategy: Included
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Defined deliverables: As requested
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Predictable budget: Medium
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Best for: Complex / unknown scope
+                              </li>
+                            </ul>
+                          </div>
+                        ),
+                      },
+                      {
+                        title: 'Monthly retainer',
+                        value: 'retainer',
+                        content: (
+                          <div className="rounded-2xl border border-border bg-background/30 p-6">
+                            <ul className="grid gap-3 text-muted-foreground">
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Partner-led strategy: Included
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Defined deliverables: Yes (by plan)
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Predictable budget: High
+                              </li>
+                              <li className="rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20">
+                                Best for: Ongoing counsel
+                              </li>
+                            </ul>
+                          </div>
+                        ),
+                      },
+                    ]}
+                  />
+                </TracingBeam>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Trust (LogoCloud) */}
+      <section className="py-20 md:py-32 bg-muted/30">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <LogoCloud
+            headline="Built for corporate decision-makers."
+            logos={[
+              { name: 'Board-ready memos', imageUrl: '/images/meeting.png' },
+              { name: 'Deal execution', imageUrl: '/images/handshake.png' },
+              { name: 'Crisis response', imageUrl: '/images/team-1.png' },
+              { name: 'Litigation defense', imageUrl: '/images/team-2.png' },
+              { name: 'Regulatory coordination', imageUrl: '/images/team-3.png' },
+            ]}
+          />
+        </motion.div>
+      </section>
+
+      {/* Testimonials (InfiniteMovingCards) */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-5">
+              <p className="text-sm tracking-wide text-muted-foreground">Client feedback</p>
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                Predictable process. Clear communication.
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Clients choose Vanguard for structured execution and senior accountability.
+              </p>
+            </div>
+            <div className="md:col-span-7">
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-lg">
+                <InfiniteMovingCards
+                  direction="left"
+                  speed="normal"
+                  items={[
+                    {
+                      quote: 'The fee structure matched the scope, and the deliverables were board-ready without revisions.',
+                      name: 'COO',
+                      title: 'Healthcare Services',
+                    },
+                    {
+                      quote: 'They were candid about tradeoffs and kept us moving—no surprises.',
+                      name: 'Founder',
+                      title: 'B2B SaaS',
+                    },
+                    {
+                      quote: 'We felt protected and informed at every step of the response.',
+                      name: 'General Counsel',
+                      title: 'Consumer Products',
+                    },
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* CTA (assigned) */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <CTAGlass
+            headline="Need a tailored scope?"
+            description="Send a short summary and we’ll propose a plan, timeline, and fee approach."
+            ctaLabel="Get a proposal"
             ctaHref="/contact"
-            secondaryCtaLabel="View Practice Areas"
+            secondaryCtaLabel="Review practice areas"
             secondaryCtaHref="/practice-areas"
           />
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
     </div>
   )
 }

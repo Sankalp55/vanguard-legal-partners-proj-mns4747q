@@ -1,93 +1,85 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import Image from 'next/image'
+import Link from 'next/link'
 
-// NOTE: This file previously failed type-checking because `Feature` requires an `icon`.
-// We keep the existing UI intact and add a minimal `icon` value to each feature.
-
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'About'
-};
-
-type Feature = {
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-};
+type TeamMember = {
+  name: string
+  role: string
+  bio: string
+  imageUrl: string
+}
 
 export default function AboutPage() {
-  const IconDot = (
-    <span
-      aria-hidden="true"
-      className="inline-block h-2 w-2 rounded-full bg-current opacity-70"
-    />
-  );
-
-  const features: Feature[] = [
+  const team: TeamMember[] = [
     {
-      title: 'Intake + risk framing',
-      description:
-        'We define objectives, stakeholders, timelines, and constraints—then outline immediate next steps.',
-      icon: IconDot
+      name: 'Evelyn Hart, J.D.',
+      role: 'Managing Partner',
+      bio: 'M&A and governance counsel for founder-led and sponsor-backed companies.',
+      imageUrl: '/images/team-1.png',
     },
     {
-      title: 'Decision-ready options',
-      description:
-        'You get clear paths forward with tradeoffs, costs, and timing—so you can act with confidence.',
-      icon: IconDot
+      name: 'Noah Bennett, J.D.',
+      role: 'Partner',
+      bio: 'Commercial litigation and dispute resolution with a focus on complex business matters.',
+      imageUrl: '/images/team-2.png',
     },
     {
-      title: 'Execution support',
-      description:
-        'We coordinate with internal teams and external counsel to keep work moving and outcomes aligned.',
-      icon: IconDot
-    }
-  ];
+      name: 'Sophia Reed, J.D.',
+      role: 'Partner',
+      bio: 'Employment and compliance counsel for growing teams and regulated industries.',
+      imageUrl: '/images/team-3.png',
+    },
+  ]
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-16">
-      <div className="space-y-6">
+    <main className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mb-16">
         <h1 className="text-4xl font-semibold tracking-tight">About</h1>
-        <p className="text-muted-foreground max-w-2xl">
-          Practical, business-first legal support designed for corporate decision-making under pressure.
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          We help businesses navigate transactions, disputes, and day-to-day legal needs with
+          practical, business-first advice.
         </p>
+      </section>
 
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold">How we work</h2>
-          <p className="text-muted-foreground mt-2 max-w-3xl">
-            We focus on clarity, speed, and outcomes. Our process is built to reduce uncertainty and
-            help teams move.
-          </p>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
-              <div
-                key={f.title}
-                className="rounded-xl border bg-background p-5 shadow-sm"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="mt-1 text-foreground">{f.icon}</div>
-                  <div>
-                    <div className="font-medium">{f.title}</div>
-                    <div className="text-muted-foreground mt-1 text-sm">
-                      {f.description}
-                    </div>
-                  </div>
+      <section className="mb-16">
+        <h2 className="text-2xl font-semibold">Our Team</h2>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {team.map((member) => (
+            <div key={member.name} className="rounded-xl border p-6">
+              <div className="flex items-center gap-4">
+                <div className="relative h-14 w-14 overflow-hidden rounded-full border">
+                  <Image
+                    src={member.imageUrl}
+                    alt={member.name}
+                    fill
+                    className="object-cover"
+                    sizes="56px"
+                  />
+                </div>
+                <div>
+                  <div className="font-medium">{member.name}</div>
+                  <div className="text-sm text-muted-foreground">{member.role}</div>
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
+              <p className="mt-4 text-sm text-muted-foreground">{member.bio}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <div className="pt-10">
+      <section className="rounded-2xl border p-8">
+        <h2 className="text-2xl font-semibold">Work with us</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          Tell us about your matter and we’ll connect you with the right attorney.
+        </p>
+        <div className="mt-6">
           <Link
             href="/contact"
-            className="inline-flex items-center rounded-lg border px-4 py-2 text-sm font-medium"
+            className="inline-flex items-center justify-center rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background"
           >
             Contact
           </Link>
         </div>
-      </div>
+      </section>
     </main>
-  );
+  )
 }

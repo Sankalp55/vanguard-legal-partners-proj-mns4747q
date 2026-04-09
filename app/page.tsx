@@ -4,14 +4,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 
-import { Button } from '@/components/ui/button'
-import { HeroLamp } from '@/components/blocks/HeroLamp'
+import { HeroSpotlight } from '@/components/blocks/HeroSpotlight'
 import { LogoCloud } from '@/components/blocks/LogoCloud'
 import { TeamGrid } from '@/components/blocks/TeamGrid'
 import { StatsCounter } from '@/components/blocks/StatsCounter'
-import { TestimonialsAnimated } from '@/components/blocks/TestimonialsAnimated'
 import { ContactForm } from '@/components/blocks/ContactForm'
-import { CTASparkles } from '@/components/blocks/CTASparkles'
+import { CTAGlass } from '@/components/blocks/CTAGlass'
 
 import { BentoGrid, BentoGridItem } from '@/components/ui/effects/BentoGrid'
 import { StickyScroll as StickyScrollReveal } from '@/components/ui/effects/StickyScrollReveal'
@@ -19,9 +17,9 @@ import { CardStack } from '@/components/ui/effects/CardStack'
 import { MovingBorder } from '@/components/ui/effects/MovingBorder'
 
 import { BackgroundLines } from '@/components/ui/backgrounds/BackgroundLines'
-import { GridBackground } from '@/components/ui/backgrounds/GridBackground'
+import { DottedGlowBackground } from '@/components/ui/backgrounds/DottedGlowBackground'
 
-const sectionAnim = {
+const fadeUp = {
   initial: { opacity: 0, y: 40 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
@@ -30,176 +28,245 @@ const sectionAnim = {
 
 export default function HomePage() {
   return (
-    <div className="bg-background">
-      {/* HERO (required first) */}
-      <section className="relative">
-        <HeroLamp
-          headline="Authoritative corporate counsel for complex transactions and disputes."
-          highlightText="high-stakes decisions"
-          subheadline="Vanguard Legal Partners advises Chicago-based leaders and national enterprises on M&A, restructuring, securities litigation, and white-collar defense—grounded in rigor, speed, and discretion."
-          primaryCta={{ label: 'Request a Consultation', href: '/contact' }}
-          secondaryCta={{ label: 'Explore Practice Areas', href: '/practice-areas' }}
+    <div className="bg-background text-foreground">
+      {/* HERO (assigned) */}
+      <section className="relative overflow-hidden">
+        <HeroSpotlight
+          headline="Chicago corporate law, built for decisive moments."
+          subheadline="Vanguard Legal Partners advises boards, founders, and executives through M&A, restructuring, securities litigation, and white-collar defense—with disciplined strategy and courtroom-tested judgment."
+          primaryCta={{ label: 'Request a confidential consultation', href: '/contact' }}
+          secondaryCta={{ label: 'Explore practice areas', href: '/practice-areas' }}
         />
+
+        {/* Hero split: image + highlights layer */}
+        <div className="relative -mt-10 pb-20 md:pb-32">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 md:grid-cols-12 md:items-end">
+            <motion.div {...fadeUp} className="md:col-span-7">
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/10" />
+                <div className="relative p-4 md:p-6">
+                  <Image
+                    src="/images/hero.png"
+                    alt="Vanguard Legal Partners — Chicago corporate counsel"
+                    width={1400}
+                    height={900}
+                    className="h-[320px] w-full rounded-xl object-cover md:h-[420px]"
+                    priority
+                  />
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div {...fadeUp} className="md:col-span-5">
+              <div className="rounded-2xl border border-border bg-card/60 p-6 shadow-lg backdrop-blur">
+                <p className="font-[family-name:var(--font-heading)] text-2xl leading-tight">
+                  Senior-led matters. Crisp decisions. Defensible execution.
+                </p>
+                <p className="mt-3 text-lg text-muted-foreground">
+                  We stay close to the facts and closer to the timeline—so leadership has clear options, clean documents,
+                  and a strategy that holds.
+                </p>
+
+                <div className="mt-6 grid gap-3">
+                  {[
+                    'Senior-led matters (no handoffs)',
+                    'Transaction + litigation fluency',
+                    'Discreet, deadline-driven execution',
+                  ].map((h) => (
+                    <div
+                      key={h}
+                      className="group flex items-start gap-3 rounded-xl border border-border bg-background/40 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-xl"
+                    >
+                      <span className="mt-1 h-2.5 w-2.5 rounded-full bg-accent" />
+                      <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                        {h}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-6">
+                  <MovingBorder duration={2600}>
+                    <Link
+                      href="/contact"
+                      className="inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-primary-foreground shadow-lg transition-all duration-300 hover:shadow-xl"
+                    >
+                      Request consultation
+                    </Link>
+                  </MovingBorder>
+                  <Link
+                    href="/practice-areas"
+                    className="mt-3 inline-flex w-full items-center justify-center rounded-full border border-border bg-transparent px-6 py-3 text-foreground transition-all duration-300 hover:bg-muted/30"
+                  >
+                    Explore practice areas
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </section>
 
       {/* SOCIAL PROOF */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="rounded-xl border-2 border-border bg-card p-8 shadow-sm hover:shadow-xl transition-all duration-300">
-            <LogoCloud
-              headline="Trusted counsel for complex corporate moments"
-              logos={[
-                { name: 'Public Company Advisory', imageUrl: '/images/hero.png' },
-                { name: 'Middle-Market M&A', imageUrl: '/images/office.png' },
-                { name: 'Financial Services', imageUrl: '/images/meeting.png' },
-                { name: 'Healthcare + Life Sciences', imageUrl: '/images/handshake.png' },
-                { name: 'Industrial + Manufacturing', imageUrl: '/images/team-1.png' },
-                { name: 'Technology', imageUrl: '/images/team-2.png' },
-              ]}
-            />
-          </div>
-        </div>
-      </motion.section>
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <LogoCloud
+            headline="Trusted by corporate decision-makers."
+            logos={[
+              { name: 'Board-ready memos', imageUrl: '/images/office.png' },
+              { name: 'Deal execution', imageUrl: '/images/meeting.png' },
+              { name: 'Crisis response', imageUrl: '/images/handshake.png' },
+              { name: 'Litigation defense', imageUrl: '/images/team-1.png' },
+              { name: 'Regulatory coordination', imageUrl: '/images/team-2.png' },
+            ]}
+          />
+        </motion.div>
+      </section>
 
-      {/* PRACTICE AREAS — Bento (advanced effect) */}
-      <motion.section {...sectionAnim} className="relative py-16 md:py-24">
-        <GridBackground />
-        <div className="container mx-auto px-4 relative">
-          <div className="flex items-end justify-between gap-8 flex-col lg:flex-row">
-            <div className="max-w-2xl">
-              <p className="text-sm tracking-widest text-muted-foreground uppercase">Practice Areas</p>
-              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">
-                Practice areas built for boardroom pressure.
+      {/* PRACTICE AREAS — Bento */}
+      <section className="relative py-20 md:py-32 bg-muted/30">
+        <DottedGlowBackground />
+        <motion.div {...fadeUp} className="relative mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-5">
+              <p className="text-sm tracking-wide text-muted-foreground">Practice Areas</p>
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                Focused capabilities for complex corporate risk.
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                A focused portfolio of corporate matters where precision, leverage, and timing define outcomes.
+                A four-practice platform designed to move quickly, document precisely, and defend aggressively when
+                needed.
               </p>
+
+              <Link
+                href="/practice-areas"
+                className="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-primary-foreground shadow-lg transition-all duration-300 hover:shadow-xl"
+              >
+                See how we work
+              </Link>
             </div>
 
-            <div className="w-full lg:w-auto">
-              <MovingBorder duration={3200}>
-                <Button size="lg" className="rounded-full px-8 shadow-lg hover:shadow-xl transition-all" asChild>
-                  <Link href="/practice-areas">View all practice areas</Link>
-                </Button>
-              </MovingBorder>
+            <div className="md:col-span-7">
+              <BentoGrid className="mx-auto">
+                <BentoGridItem
+                  title="Mergers & Acquisitions"
+                  description="Buy-side and sell-side deals, diligence triage, definitive agreements, closing mechanics, and post-close disputes prevention."
+                  header={
+                    <div className="relative h-40 w-full overflow-hidden rounded-xl border border-border bg-card">
+                      <Image
+                        src="/images/team-3.png"
+                        alt="M&A diligence and documentation"
+                        width={900}
+                        height={600}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
+                    </div>
+                  }
+                  className="hover:shadow-xl transition-all duration-300"
+                />
+                <BentoGridItem
+                  title="Corporate Restructuring"
+                  description="Out-of-court workouts, covenant strategy, stakeholder negotiations, and governance stabilization during distress."
+                  header={
+                    <div className="relative h-40 w-full overflow-hidden rounded-xl border border-border bg-card">
+                      <Image
+                        src="/images/hero.png"
+                        alt="Restructuring strategy and stakeholder alignment"
+                        width={900}
+                        height={600}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
+                    </div>
+                  }
+                  className="hover:shadow-xl transition-all duration-300"
+                />
+                <BentoGridItem
+                  title="Securities Litigation"
+                  description="Internal investigations support, disclosure risk analysis, motion practice, and defense strategy aligned with business realities."
+                  header={
+                    <div className="relative h-40 w-full overflow-hidden rounded-xl border border-border bg-card">
+                      <Image
+                        src="/images/office.png"
+                        alt="Securities litigation defense"
+                        width={900}
+                        height={600}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
+                    </div>
+                  }
+                  className="hover:shadow-xl transition-all duration-300"
+                />
+                <BentoGridItem
+                  title="White-Collar Defense"
+                  description="Pre-charge advocacy, subpoenas/CIDs, witness prep, and parallel proceedings management with strict confidentiality."
+                  header={
+                    <div className="relative h-40 w-full overflow-hidden rounded-xl border border-border bg-card">
+                      <Image
+                        src="/images/meeting.png"
+                        alt="White-collar defense and investigations"
+                        width={900}
+                        height={600}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
+                    </div>
+                  }
+                  className="hover:shadow-xl transition-all duration-300"
+                />
+              </BentoGrid>
             </div>
           </div>
+        </motion.div>
+      </section>
 
-          <div className="mt-10">
-            <BentoGrid className="mx-auto">
-              <BentoGridItem
-                title="Mergers & Acquisitions"
-                description="Buy-side and sell-side deals, diligence, negotiation strategy, and closing execution for middle-market through enterprise transactions."
-                header={
-                  <div className="relative h-44 w-full overflow-hidden rounded-xl border-2 border-border bg-muted/30">
-                    <Image
-                      src="/images/team-3.png"
-                      alt="M&A diligence and negotiation"
-                      fill
-                      className="object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-                }
-                className="hover:-translate-y-1 transition-all duration-300"
-              />
-              <BentoGridItem
-                title="Corporate Restructuring"
-                description="Workouts, creditor negotiations, governance stabilization, and operational restructuring aligned with litigation risk."
-                header={
-                  <div className="relative h-44 w-full overflow-hidden rounded-xl border-2 border-border bg-muted/30">
-                    <Image
-                      src="/images/hero.png"
-                      alt="Restructuring and governance"
-                      fill
-                      className="object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-                }
-                className="hover:-translate-y-1 transition-all duration-300"
-              />
-              <BentoGridItem
-                title="Securities Litigation"
-                description="Defense for issuers, officers, and boards in high-exposure disputes, investigations, and shareholder actions."
-                header={
-                  <div className="relative h-44 w-full overflow-hidden rounded-xl border-2 border-border bg-muted/30">
-                    <Image
-                      src="/images/office.png"
-                      alt="Securities litigation defense"
-                      fill
-                      className="object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-                }
-                className="hover:-translate-y-1 transition-all duration-300"
-              />
-              <BentoGridItem
-                title="White-Collar Defense"
-                description="Internal investigations, enforcement response, and trial-ready defense—built around confidentiality and control."
-                header={
-                  <div className="relative h-44 w-full overflow-hidden rounded-xl border-2 border-border bg-muted/30">
-                    <Image
-                      src="/images/meeting.png"
-                      alt="White-collar defense and investigations"
-                      fill
-                      className="object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-                }
-                className="hover:-translate-y-1 transition-all duration-300"
-              />
-            </BentoGrid>
-          </div>
-        </div>
-      </motion.section>
-
-      {/* STICKY REVEAL — How we work (advanced effect) */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-10 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5">
-              <p className="text-sm tracking-widest text-muted-foreground uppercase">Engagement Model</p>
-              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">
-                Senior-led representation—no handoffs.
+      {/* HOW WE WORK — StickyScrollReveal */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-4">
+              <p className="text-sm tracking-wide text-muted-foreground">Engagement model</p>
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                Structured intake. Controlled execution.
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                A partner-forward model with disciplined communication and clear accountability from day one.
+                A repeatable process that keeps leadership aligned, decisions documented, and deadlines protected.
               </p>
-
-              <div className="mt-8 rounded-xl border-2 border-border bg-card p-6 shadow-sm hover:shadow-xl transition-all duration-300">
-                <div className="flex items-start gap-4">
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 border-border bg-muted/30">
-                    <Image
-                      src="/images/handshake.png"
-                      alt="Vanguard Legal Partners"
-                      fill
-                      className="object-cover opacity-90"
-                    />
-                  </div>
-                  <div>
-                    <p className="font-semibold">Board-ready updates</p>
-                    <p className="mt-1 text-muted-foreground">
-                      Clear risk framing, decision points, and next-step options—written for executives and directors.
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
-
-            <div className="lg:col-span-7">
-              <div className="rounded-xl border-2 border-border bg-card p-2 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div className="md:col-span-8">
+              <div className="rounded-2xl border border-border bg-card/50 p-4 shadow-lg backdrop-blur">
                 <StickyScrollReveal
                   content={[
                     {
                       title: 'Assess',
                       description:
-                        'We map objectives, counterparties, timeline, and risk constraints—then define decision points and escalation triggers.',
+                        'Rapid fact intake, risk mapping, and decision points for leadership—then a clear path forward.',
                       content: (
-                        <div className="relative h-56 w-full overflow-hidden rounded-xl border-2 border-border bg-muted/30">
+                        <div className="relative overflow-hidden rounded-xl border border-border bg-background/30 p-4">
+                          <Image
+                            src="/images/handshake.png"
+                            alt="Assessment and risk mapping"
+                            width={1200}
+                            height={800}
+                            className="h-44 w-full rounded-lg object-cover"
+                          />
+                        </div>
+                      ),
+                    },
+                    {
+                      title: 'Plan',
+                      description:
+                        'Strategy memo, sequencing, and communications guardrails designed for board and stakeholder scrutiny.',
+                      content: (
+                        <div className="relative overflow-hidden rounded-xl border border-border bg-background/30 p-4">
                           <Image
                             src="/images/team-1.png"
-                            alt="Assess and risk map"
-                            fill
-                            className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                            alt="Planning and documentation"
+                            width={1200}
+                            height={800}
+                            className="h-44 w-full rounded-lg object-cover"
                           />
                         </div>
                       ),
@@ -207,14 +274,15 @@ export default function HomePage() {
                     {
                       title: 'Execute',
                       description:
-                        'We run negotiations, diligence, and filings with a partner-led workflow and tight communications that match deal cadence.',
+                        'Drafting, negotiation, filings, and closing mechanics—managed with disciplined timelines and clean redlines.',
                       content: (
-                        <div className="relative h-56 w-full overflow-hidden rounded-xl border-2 border-border bg-muted/30">
+                        <div className="relative overflow-hidden rounded-xl border border-border bg-background/30 p-4">
                           <Image
                             src="/images/team-2.png"
-                            alt="Execute negotiations and diligence"
-                            fill
-                            className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                            alt="Execution with disciplined drafting"
+                            width={1200}
+                            height={800}
+                            className="h-44 w-full rounded-lg object-cover"
                           />
                         </div>
                       ),
@@ -222,14 +290,15 @@ export default function HomePage() {
                     {
                       title: 'Defend',
                       description:
-                        'We preserve privilege, build the record, and position for resolution—without losing business momentum.',
+                        'If disputes arise, we shift seamlessly into defense posture—tight narrative control and pragmatic resolution strategy.',
                       content: (
-                        <div className="relative h-56 w-full overflow-hidden rounded-xl border-2 border-border bg-muted/30">
+                        <div className="relative overflow-hidden rounded-xl border border-border bg-background/30 p-4">
                           <Image
                             src="/images/team-3.png"
-                            alt="Defend and position for resolution"
-                            fill
-                            className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                            alt="Defense strategy and motion practice"
+                            width={1200}
+                            height={800}
+                            className="h-44 w-full rounded-lg object-cover"
                           />
                         </div>
                       ),
@@ -239,255 +308,216 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
-      {/* TEAM */}
-      <motion.section {...sectionAnim} id="attorneys" className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
+      {/* ATTORNEYS */}
+      <section className="relative py-20 md:py-32 bg-muted/30 overflow-hidden">
+        <BackgroundLines />
+        <motion.div {...fadeUp} className="relative mx-auto max-w-6xl px-6">
           <TeamGrid
-            headline="Senior-led representation—no handoffs."
-            subheadline="A partner-forward model with disciplined communication and clear accountability from day one."
+            headline="Partner-forward representation."
+            subheadline="A compact team built for senior attention, rapid analysis, and crisp communication to decision-makers."
             members={[
               {
-                name: 'Elena Marwick',
-                role: 'Managing Partner • M&A + Governance',
-                bio: 'Leads complex acquisitions and board advisory work with a negotiation-first approach and transaction discipline.',
+                name: 'Evelyn Hart, J.D.',
+                role: 'Managing Partner • M&A / Governance',
+                bio: 'Advises middle-market and PE-backed companies on acquisitions, carve-outs, and board governance with a documentation-first approach.',
                 imageUrl: '/images/team-1.png',
               },
               {
-                name: 'Daniel Cho',
+                name: 'Marcus Reed, J.D.',
                 role: 'Partner • Restructuring',
-                bio: 'Advises companies and stakeholders through workouts, creditor strategy, and operational resets under pressure.',
+                bio: 'Guides companies through distressed situations, lender negotiations, and restructuring plans designed to preserve enterprise value.',
                 imageUrl: '/images/team-2.png',
               },
               {
-                name: 'Priya Nandakumar',
+                name: 'Priya Desai, J.D.',
                 role: 'Partner • Securities Litigation',
-                bio: 'Defends issuers and executives in securities disputes and investigations with a trial-tested posture.',
+                bio: 'Defends corporate clients in securities disputes and supports internal investigations with disciplined narrative control.',
                 imageUrl: '/images/team-3.png',
               },
               {
-                name: 'Marcus Hill',
+                name: 'Daniel Cho, J.D.',
                 role: 'Partner • White-Collar Defense',
-                bio: 'Handles internal investigations and enforcement response with a focus on discretion, speed, and risk containment.',
-                imageUrl: '/images/team-1.png',
+                bio: 'Represents executives and organizations in high-stakes matters, coordinating parallel civil, regulatory, and criminal exposure.',
+                imageUrl: '/images/hero.png',
               },
             ]}
           />
-        </div>
-      </motion.section>
 
-      {/* RESULTS / STATS */}
-      <motion.section {...sectionAnim} className="relative py-16 md:py-24 bg-muted/30">
-        <BackgroundLines />
-        <div className="container mx-auto px-4 relative">
-          <div className="grid gap-10 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-5">
-              <p className="text-sm tracking-widest text-muted-foreground uppercase">Case Results</p>
-              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">
-                Results that protect value.
+          <div className="mt-10 rounded-2xl border border-border bg-card/60 p-6 shadow-lg backdrop-blur">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="font-[family-name:var(--font-heading)] text-2xl">Meet the firm</p>
+                <p className="mt-1 text-muted-foreground">
+                  Background, principles, and how we structure partner-led engagements.
+                </p>
+              </div>
+              <Link
+                href="/about"
+                className="inline-flex items-center justify-center rounded-full border border-border bg-background/30 px-8 py-3 transition-all duration-300 hover:bg-muted/30 hover:shadow-xl"
+              >
+                Learn more
+              </Link>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* CASE RESULTS — StatsCounter */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-5">
+              <p className="text-sm tracking-wide text-muted-foreground">Case results</p>
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                Outcomes that protect value and reputation.
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                Representative outcomes across transactions, disputes, and investigations. Past results do not guarantee
-                future outcomes.
+                Representative results (anonymized) illustrating our approach—strategic, precise, and business-aligned.
               </p>
-              <div className="mt-7">
-                <Button variant="outline" size="lg" className="rounded-full px-8 hover:shadow-xl transition-all" asChild>
-                  <Link href="/contact">Discuss your matter</Link>
-                </Button>
-              </div>
+              <p className="mt-6 text-sm text-muted-foreground">
+                Prior results do not guarantee a similar outcome.
+              </p>
             </div>
-
-            <div className="lg:col-span-7">
-              <div className="rounded-xl border-2 border-border bg-card p-8 shadow-sm hover:shadow-xl transition-all duration-300">
+            <div className="md:col-span-7">
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-lg">
                 <StatsCounter
                   stats={[
-                    { label: 'Deal Value Advised', value: '$2.4B+' },
-                    { label: 'Matters Resolved Pre-Trial', value: '78%' },
-                    { label: 'Average Response Time', value: '< 24', suffix: ' hrs' },
-                    { label: 'Industries Covered', value: '12+' },
+                    { label: 'Deal value advised', value: 1.2, suffix: 'B+' },
+                    { label: 'Restructuring runway extended', value: 18, suffix: '+ mo' },
+                    { label: 'Matters resolved pre-trial', value: 70, suffix: '%+' },
+                    { label: 'Response time', value: 24, suffix: ' hrs' },
                   ]}
                 />
               </div>
             </div>
           </div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
-      {/* TESTIMONIALS + CardStack (advanced effect) */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-10 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-7">
-              <TestimonialsAnimated
-                headline="Trusted when the stakes are highest."
-                subheadline="Selected feedback from executives and in-house counsel."
-                testimonials={[
-                  {
-                    quote:
-                      'Vanguard brought calm structure to an aggressive timeline. Their diligence and negotiation strategy protected value at every turn.',
-                    name: 'General Counsel',
-                    role: 'Mid-Market Manufacturing Group',
-                    company: 'Client',
-                    imageUrl: '/images/team-2.png',
-                  },
-                  {
-                    quote:
-                      'Clear advice, fast escalation, and no surprises. They understood our risk profile and executed with discipline.',
-                    name: 'Chief Executive Officer',
-                    role: 'Financial Services Firm',
-                    company: 'Client',
-                    imageUrl: '/images/team-1.png',
-                  },
-                  {
-                    quote:
-                      'In a sensitive investigation, they handled communications and strategy with exceptional discretion and control.',
-                    name: 'Chief Compliance Officer',
-                    role: 'Healthcare Technology Company',
-                    company: 'Client',
-                    imageUrl: '/images/team-3.png',
-                  },
-                ]}
-              />
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-xl border-2 border-border bg-card p-8 shadow-sm hover:shadow-xl transition-all duration-300">
-                <p className="text-sm tracking-widest text-muted-foreground uppercase">What clients feel</p>
-                <h3 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold">
-                  Calm, clarity, and control.
-                </h3>
-                <p className="mt-3 text-lg text-muted-foreground">
-                  In high-exposure matters, the difference is often process: escalation paths, decision points, and
-                  documentation discipline.
-                </p>
-
-                <div className="mt-8">
-                  <CardStack
-                    items={[
-                      {
-                        id: 1,
-                        name: 'Deputy General Counsel',
-                        designation: 'Consumer Products Group',
-                        content: (
-                          <div className="space-y-3">
-                            <p className="text-sm text-muted-foreground">
-                              “No surprises. Their updates were board-ready and their drafting was built for scrutiny.”
-                            </p>
-                            <div className="h-px w-full bg-border" />
-                            <p className="text-sm">Communication discipline</p>
-                          </div>
-                        ),
-                      },
-                      {
-                        id: 2,
-                        name: 'VP, Corporate Development',
-                        designation: 'Industrial Services Company',
-                        content: (
-                          <div className="space-y-3">
-                            <p className="text-sm text-muted-foreground">
-                              “They protected leverage in negotiation and kept the closing moving without shortcuts.”
-                            </p>
-                            <div className="h-px w-full bg-border" />
-                            <p className="text-sm">Deal execution</p>
-                          </div>
-                        ),
-                      },
-                      {
-                        id: 3,
-                        name: 'Chief Compliance Officer',
-                        designation: 'Healthcare Technology Company',
-                        content: (
-                          <div className="space-y-3">
-                            <p className="text-sm text-muted-foreground">
-                              “Discreet, fast, and structured—exactly what we needed for a sensitive investigation.”
-                            </p>
-                            <div className="h-px w-full bg-border" />
-                            <p className="text-sm">Investigation control</p>
-                          </div>
-                        ),
-                      },
-                    ]}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      {/* CONTACT (must-have) */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-10 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5">
-              <p className="text-sm tracking-widest text-muted-foreground uppercase">Confidential Intake</p>
-              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold">
-                Schedule a confidential consultation.
+      {/* TESTIMONIALS — CardStack effect */}
+      <section className="py-20 md:py-32 bg-muted/30">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-5">
+              <p className="text-sm tracking-wide text-muted-foreground">Client perspective</p>
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                Trusted by executives when the margin for error is zero.
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                Tell us what’s happening. We’ll respond promptly with next-step options and a clear plan.
+                What clients value most: clarity, speed, and calm leadership under pressure.
               </p>
-
-              <div className="mt-8 rounded-xl border-2 border-border bg-card p-6 shadow-sm hover:shadow-xl transition-all duration-300">
-                <div className="relative h-52 w-full overflow-hidden rounded-xl border-2 border-border bg-muted/30">
-                  <Image
-                    src="/images/hero.png"
-                    alt="Chicago office"
-                    fill
-                    className="object-cover opacity-90 hover:scale-[1.02] transition-transform duration-500"
-                  />
-                </div>
-
-                <div className="mt-5 space-y-2 text-sm text-muted-foreground">
-                  <p>
-                    <span className="text-foreground font-semibold">Email:</span> intake@vanguardlegalpartners.com
-                  </p>
-                  <p>
-                    <span className="text-foreground font-semibold">Phone:</span> (312) 555-0148
-                  </p>
-                  <p>
-                    <span className="text-foreground font-semibold">Address:</span> 200 W Madison St, Suite 2100,
-                    Chicago, IL 60606
-                  </p>
-                  <p>
-                    <span className="text-foreground font-semibold">Hours:</span> Mon–Fri • 8:30am–6:00pm CT
-                  </p>
-                </div>
-              </div>
             </div>
-
-            <div className="lg:col-span-7">
-              <div className="rounded-xl border-2 border-border bg-card p-8 shadow-sm hover:shadow-xl transition-all duration-300">
-                <ContactForm
-                  headline="Request Consultation"
-                  subheadline="Submitting this form does not create an attorney-client relationship."
-                  contactInfo={[
-                    { label: 'Email', value: 'intake@vanguardlegalpartners.com' },
-                    { label: 'Phone', value: '(312) 555-0148' },
-                    { label: 'Office', value: '200 W Madison St, Suite 2100' },
+            <div className="md:col-span-7">
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-lg">
+                <CardStack
+                  items={[
+                    {
+                      id: 1,
+                      name: 'General Counsel',
+                      designation: 'Manufacturing • Midwest',
+                      content: (
+                        <p className="text-lg text-muted-foreground">
+                          “They translated complex risk into clear options for our board—and executed the deal documents
+                          with zero drama.”
+                        </p>
+                      ),
+                    },
+                    {
+                      id: 2,
+                      name: 'CEO',
+                      designation: 'Financial Services • Chicago',
+                      content: (
+                        <p className="text-lg text-muted-foreground">
+                          “When we received a subpoena, they moved fast, controlled the narrative, and kept leadership
+                          focused on operations.”
+                        </p>
+                      ),
+                    },
+                    {
+                      id: 3,
+                      name: 'CFO',
+                      designation: 'Logistics • National',
+                      content: (
+                        <p className="text-lg text-muted-foreground">
+                          “Their restructuring plan balanced lender realities with what we needed to keep the business
+                          intact.”
+                        </p>
+                      ),
+                    },
                   ]}
                 />
               </div>
             </div>
           </div>
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
 
-      {/* END CTA (required CTA component) */}
-      <motion.section {...sectionAnim} className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <CTASparkles
-            headline="Move forward with counsel built for complex corporate moments."
-            description="Partner-led execution, disciplined communication, and a defensible record—designed for leaders making consequential decisions."
-            ctaLabel="Request Consultation"
+      {/* CONTACT — assigned ContactForm */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-5">
+              <p className="text-sm tracking-wide text-muted-foreground">Confidential intake</p>
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-4xl md:text-5xl leading-tight">
+                Confidential consultation—on your timeline.
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Send a brief summary and we’ll respond promptly. No client relationship is formed by submitting this
+                form.
+              </p>
+
+              <div className="mt-8 space-y-3">
+                {[
+                  { label: 'Phone', value: '(312) 555-0197', href: 'tel:+13125550197' },
+                  { label: 'Email', value: 'intake@vanguardlegalpartners.com', href: 'mailto:intake@vanguardlegalpartners.com' },
+                  { label: 'Office', value: 'Chicago, Illinois', href: '/contact' },
+                ].map((d) => (
+                  <Link
+                    key={d.label}
+                    href={d.href}
+                    className="group block rounded-2xl border border-border bg-card p-5 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/20"
+                  >
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground">{d.label}</div>
+                    <div className="mt-1 text-base text-foreground transition-colors group-hover:text-foreground">
+                      {d.value}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="md:col-span-7">
+              <div className="rounded-2xl border border-border bg-card/60 p-6 shadow-lg backdrop-blur">
+                <ContactForm
+                  headline="Send a secure message"
+                  subheadline="Please avoid sending highly sensitive personal information. Submitting this form does not create an attorney-client relationship."
+                  contactInfo={[
+                    { label: 'Response time', value: 'Typically within 1 business day' },
+                    { label: 'Confidentiality', value: 'Strict intake protocols' },
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* CTA (assigned) */}
+      <section className="py-20 md:py-32">
+        <motion.div {...fadeUp} className="mx-auto max-w-6xl px-6">
+          <CTAGlass
+            headline="Decisive counsel for high-stakes corporate moments."
+            description="Start with a confidential intake. We’ll outline options, timelines, and a defensible plan for next steps."
+            ctaLabel="Request consultation"
             ctaHref="/contact"
-            secondaryCtaLabel="View Practice Areas"
+            secondaryCtaLabel="Explore practice areas"
             secondaryCtaHref="/practice-areas"
           />
-        </div>
-      </motion.section>
+        </motion.div>
+      </section>
     </div>
   )
 }

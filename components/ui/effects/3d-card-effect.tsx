@@ -1,71 +1,52 @@
-'use client';
+import * as React from "react";
 
-import * as React from 'react';
-
-type DivProps = React.HTMLAttributes<HTMLDivElement>;
-
-/**
- * Compatibility exports for components expecting the Aceternity-style 3D card API.
- * These are lightweight wrappers to avoid build-time export errors.
- */
-export function CardContainer({ className, ...props }: DivProps) {
-  return (
-    <div
-      className={className}
-      style={{ perspective: '1000px', ...(props.style ?? {}) }}
-      {...props}
-    />
-  );
-}
-
-export function CardBody({ className, ...props }: DivProps) {
-  return (
-    <div
-      className={className}
-      style={{ transformStyle: 'preserve-3d', ...(props.style ?? {}) }}
-      {...props}
-    />
-  );
-}
-
-export type CardItemProps = DivProps & {
-  translateZ?: number | string;
-  rotateX?: number | string;
-  rotateY?: number | string;
+export type CardContainerProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** Optional className for the outer container */
+  className?: string;
 };
 
-export function CardItem({
-  className,
-  translateZ,
-  rotateX,
-  rotateY,
-  style,
-  ...props
-}: CardItemProps) {
-  const tz =
-    typeof translateZ === 'number'
-      ? `${translateZ}px`
-      : translateZ ?? undefined;
-
-  const rx =
-    typeof rotateX === 'number' ? `${rotateX}deg` : rotateX ?? undefined;
-  const ry =
-    typeof rotateY === 'number' ? `${rotateY}deg` : rotateY ?? undefined;
-
-  const transformParts = [
-    tz ? `translateZ(${tz})` : null,
-    rx ? `rotateX(${rx})` : null,
-    ry ? `rotateY(${ry})` : null
-  ].filter(Boolean);
-
+export function CardContainer({ className, ...props }: CardContainerProps) {
   return (
     <div
       className={className}
-      style={{
-        transform: transformParts.length ? transformParts.join(' ') : undefined,
-        ...(style ?? {})
-      }}
+      style={{ perspective: "1000px" }}
       {...props}
     />
   );
 }
+
+export type CardBodyProps = React.HTMLAttributes<HTMLDivElement> & {
+  className?: string;
+};
+
+export function CardBody({ className, ...props }: CardBodyProps) {
+  return <div className={className} {...props} />;
+}
+
+export type CardItemProps<T extends React.ElementType = "div"> = {
+  as?: T;
+  className?: string;
+  children?: React.ReactNode;
+  /**
+   * Common prop used by 3D card examples; kept for compatibility.
+   * This lightweight implementation does not apply transforms.
+   */
+  translateZ?: number | string;
+} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
+
+export function CardItem<T extends React.ElementType = "div">({
+  as,
+  className,
+  children,
+  translateZ: _translateZ,
+  ...props
+}: CardItemProps<T>) {
+  const Comp = (as ?? "div") as React.ElementType;
+  return (
+    <Comp className={className} {...props}>
+      {children}
+    </Comp>
+  );
+}
+
+export default CardContainer;
